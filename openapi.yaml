@@ -1,0 +1,456 @@
+---
+openapi: 3.0.1
+info:
+  title: Memo API
+  description: MEMO API DOCS
+  version: '1.0'
+servers:
+  - url: http://localhost:8080
+    description: Generated server url
+security:
+  - Authorization: []
+paths:
+  "/tags/{tagId}":
+    put:
+      tags:
+        - tag-controller
+      operationId: updateTag
+      parameters:
+        - name: tagId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/TagCommandRequest"
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            "*/*":
+              schema:
+                "$ref": "#/components/schemas/ApiResponse"
+    delete:
+      tags:
+        - tag-controller
+      operationId: deleteTag
+      parameters:
+        - name: tagId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            "*/*":
+              schema:
+                "$ref": "#/components/schemas/ApiResponse"
+  "/memos/{memoId}":
+    get:
+      tags:
+        - memo-controller
+      operationId: readMemo
+      parameters:
+        - name: memoId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            "*/*":
+              schema:
+                "$ref": "#/components/schemas/ApiResponse"
+    put:
+      tags:
+        - memo-controller
+      operationId: updateMemo
+      parameters:
+        - name: memoId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/MemoCommandRequest"
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            "*/*":
+              schema:
+                "$ref": "#/components/schemas/ApiResponse"
+    delete:
+      tags:
+        - memo-controller
+      operationId: deleteMemo
+      parameters:
+        - name: memoId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            "*/*":
+              schema:
+                "$ref": "#/components/schemas/ApiResponse"
+  "/tags":
+    post:
+      tags:
+        - tag-controller
+      operationId: createTag
+      requestBody:
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/TagCommandRequest"
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            "*/*":
+              schema:
+                "$ref": "#/components/schemas/ApiResponse"
+  "/memos":
+    get:
+      tags:
+        - memo-controller
+      operationId: readMemos
+      parameters:
+        - name: memoQueryFilter
+          in: query
+          required: true
+          schema:
+            "$ref": "#/components/schemas/MemoQueryFilter"
+      responses:
+        '200':
+          description: OK
+          content:
+            "*/*":
+              schema:
+                "$ref": "#/components/schemas/ApiResponse"
+    post:
+      tags:
+        - memo-controller
+      operationId: createMemo
+      requestBody:
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/MemoCommandRequest"
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            "*/*":
+              schema:
+                "$ref": "#/components/schemas/ApiResponse"
+  "/file-assets":
+    post:
+      tags:
+        - file-asset-controller
+      operationId: createFileAsset
+      parameters:
+        - name: multipartFile
+          in: query
+          required: true
+          schema:
+            type: string
+            format: binary
+      responses:
+        '200':
+          description: OK
+          content:
+            "*/*":
+              schema:
+                "$ref": "#/components/schemas/ApiResponse"
+  "/memos/{memoId}/task-list":
+    patch:
+      tags:
+        - memo-controller
+      operationId: checkTaskListItem
+      parameters:
+        - name: memoId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/TaskListToggleRequest"
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            "*/*":
+              schema:
+                "$ref": "#/components/schemas/ApiResponse"
+  "/memos/{memoId}/reaction/delete":
+    patch:
+      tags:
+        - memo-controller
+      operationId: deleteReaction
+      parameters:
+        - name: memoId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/ReactionCommandRequest"
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            "*/*":
+              schema:
+                "$ref": "#/components/schemas/ApiResponse"
+  "/memos/{memoId}/reaction/add":
+    patch:
+      tags:
+        - memo-controller
+      operationId: addReaction
+      parameters:
+        - name: memoId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/ReactionCommandRequest"
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            "*/*":
+              schema:
+                "$ref": "#/components/schemas/ApiResponse"
+  "/tags/shared":
+    get:
+      tags:
+        - tag-controller
+      operationId: readSharedTags
+      responses:
+        '200':
+          description: OK
+          content:
+            "*/*":
+              schema:
+                "$ref": "#/components/schemas/ApiResponse"
+  "/tags/personal":
+    get:
+      tags:
+        - tag-controller
+      operationId: readPersonalTags
+      responses:
+        '200':
+          description: OK
+          content:
+            "*/*":
+              schema:
+                "$ref": "#/components/schemas/ApiResponse"
+  "/file-assets/personal":
+    get:
+      tags:
+        - file-asset-controller
+      operationId: readPersonalFileAssetInfos
+      responses:
+        '200':
+          description: OK
+          content:
+            "*/*":
+              schema:
+                "$ref": "#/components/schemas/ApiResponse"
+  "/file-assets/personal/{fileAssetId}/download":
+    get:
+      tags:
+        - file-asset-controller
+      operationId: downloadFile
+      parameters:
+        - name: fileAssetId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            "*/*":
+              schema:
+                type: string
+                format: binary
+  "/file-assets/personal/detached":
+    delete:
+      tags:
+        - file-asset-controller
+      operationId: deletePersonalDetachedFileAsset
+      responses:
+        '200':
+          description: OK
+          content:
+            "*/*":
+              schema:
+                "$ref": "#/components/schemas/ApiResponse"
+components:
+  schemas:
+    TagCommandRequest:
+      required:
+        - tag_name
+      type: object
+      properties:
+        tag_name:
+          type: string
+    ApiResponse:
+      type: object
+      properties:
+        meta:
+          "$ref": "#/components/schemas/Meta"
+        data:
+          type: object
+    Meta:
+      type: object
+      properties:
+        page:
+          "$ref": "#/components/schemas/PageResponse"
+    PageResponse:
+      type: object
+      properties:
+        limit:
+          type: integer
+          format: int32
+        offset:
+          type: integer
+          format: int64
+        total:
+          type: integer
+          format: int64
+    MemoCommandRequest:
+      required:
+        - attached_file_ids
+        - raw_text
+        - referencing_relation
+        - share_range_type
+      type: object
+      properties:
+        raw_text:
+          type: string
+        attached_file_ids:
+          type: array
+          items:
+            type: integer
+            format: int64
+        share_range_type:
+          type: string
+          enum:
+            - PERSONAL
+            - MENTIONED
+            - EVERYONE
+        referencing_relation:
+          type: array
+          items:
+            type: integer
+            format: int64
+    TaskListToggleRequest:
+      required:
+        - checked
+        - task_list_item_id
+      type: object
+      properties:
+        task_list_item_id:
+          type: integer
+          format: int32
+        checked:
+          type: boolean
+    ReactionCommandRequest:
+      required:
+        - emoji
+      type: object
+      properties:
+        emoji:
+          type: string
+    MemoQueryFilter:
+      type: object
+      properties:
+        keyword:
+          type: string
+        is_task_all_completed:
+          type: boolean
+        has_task_list:
+          type: boolean
+        has_code_block:
+          type: boolean
+        has_link:
+          type: boolean
+        start_create_date:
+          type: string
+          format: date-time
+        end_create_date:
+          type: string
+          format: date-time
+        tag_ids:
+          type: array
+          items:
+            type: integer
+            format: int64
+        mentioned_target_user_nos:
+          type: array
+          items:
+            type: integer
+            format: int64
+    SortObject:
+      type: object
+      properties:
+        direction:
+          type: string
+        null_handling:
+          type: string
+        ascending:
+          type: boolean
+        property:
+          type: string
+        ignore_case:
+          type: boolean
+  securitySchemes:
+    Authorization:
+      type: apiKey
+      description: 공유메모 JWT
+      name: X-Demo-JWT
+      in: header

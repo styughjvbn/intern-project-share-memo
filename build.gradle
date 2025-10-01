@@ -1,0 +1,97 @@
+plugins {
+    id 'org.springframework.boot' version '2.7.17'
+    id 'io.spring.dependency-management' version '1.0.15.RELEASE'
+    id "com.ewerk.gradle.plugins.querydsl" version "1.0.10"
+    id 'java'
+}
+
+group = 'com.intern'
+version = '1.0'
+sourceCompatibility = '17'
+
+ext {
+    swagger = "1.8.0"
+    commoonmark = "0.24.0"
+    mysqlConnector = "8.0.30"
+    jackson = "2.15.3"
+    queryDsl = "5.0.0"
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    //markdown parsing and rendering
+    implementation "org.commonmark:commonmark:${commoonmark}"
+    implementation "org.commonmark:commonmark-ext-gfm-strikethrough:${commoonmark}"
+    implementation "org.commonmark:commonmark-ext-gfm-tables:${commoonmark}"
+
+    //swagger
+    implementation "org.springdoc:springdoc-openapi-ui:${swagger}"
+    implementation "org.springdoc:springdoc-openapi-security:${swagger}"
+
+    //persistence
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // https://mvnrepository.com/artifact/mysql/mysql-connector-java
+    implementation "mysql:mysql-connector-java:${mysqlConnector}"
+
+    implementation "com.querydsl:querydsl-jpa:${queryDsl}"
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    testImplementation 'org.springframework.security:spring-security-test'
+    annotationProcessor "com.querydsl:querydsl-apt:${queryDsl}"
+
+    implementation "com.fasterxml.jackson.core:jackson-annotations:${jackson}"
+    implementation "com.fasterxml.jackson.core:jackson-databind:${jackson}"
+    implementation "com.fasterxml.jackson.core:jackson-core:${jackson}"
+    implementation "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:${jackson}"
+    implementation "com.fasterxml.jackson.datatype:jackson-datatype-jdk8:${jackson}"
+    implementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:${jackson}"
+    implementation "com.fasterxml.jackson.module:jackson-module-parameter-names:${jackson}"
+    
+
+    compileOnly 'org.projectlombok:lombok'
+
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+    annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
+    annotationProcessor 'org.projectlombok:lombok'
+
+
+    testImplementation 'org.jsoup:jsoup:1.19.1'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+jar {
+    enabled = false
+}
+
+def querydslDir = "$buildDir/generated/querydsl"
+querydsl {
+    jpa = true
+    querydslSourcesDir = querydslDir
+}
+sourceSets {
+    main.java.srcDirs querydslDir
+}
+configurations {
+    querydsl.extendsFrom compileClasspath
+}
+compileQuerydsl {
+    options.annotationProcessorPath = configurations.querydsl
+}

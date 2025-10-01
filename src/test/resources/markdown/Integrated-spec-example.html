@@ -1,0 +1,273 @@
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+            line-height: 1.6;
+            color: #24292e;
+            background-color: #fff;
+            padding: 20px;
+            word-wrap: break-word;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 600;
+            line-height: 1.25;
+            margin-bottom: 0.5em;
+        }
+
+        h1 {
+            font-size: 2em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+        }
+
+        h3 {
+            font-size: 1.25em;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #e1e4e8;
+            margin: 2em 0;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 1em;
+        }
+
+        blockquote {
+            margin: 0;
+            padding: 0 1em;
+            color: #6a737d;
+            border-left: 0.25em solid #dfe2e5;
+        }
+
+        ul, ol {
+            padding-left: 2em;
+            margin-top: 0;
+            margin-bottom: 1em;
+        }
+
+        li {
+            margin-bottom: 0.2em;
+        }
+
+        code {
+            padding: 0.2em 0.4em;
+            margin: 0;
+            font-size: 85%;
+            background-color: rgba(27, 31, 35, 0.05);
+            border-radius: 3px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+
+        pre {
+            padding: 1em;
+            margin-top: 0;
+            margin-bottom: 1em;
+            font-size: 85%;
+            line-height: 1.45;
+            background-color: #f6f8fa;
+            border-radius: 3px;
+            overflow: auto;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            font-size: 100%;
+        }
+
+        em {
+            font-style: italic;
+        }
+
+        strong {
+            font-weight: 600;
+        }
+
+        del {
+            text-decoration: line-through;
+            color: #6a737d;
+        }
+
+        a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 1em;
+        }
+
+        th, td {
+            padding: 0.6em 1em;
+            border: 1px solid #dfe2e5;
+        }
+
+        th {
+            font-weight: 600;
+        }
+
+        thead th {
+            background-color: #f6f8fa;
+        }
+
+        input[type="checkbox"][disabled] {
+            margin-right: 0.4em;
+        }
+
+        /* 사용자 정의 인라인 태그 및 멘션 스타일 (기본 스타일) */
+        span[data-inline-tag-id],
+        span[data-inline-mention-target-id] {
+            padding: 0.2em 0.4em;
+            margin: 0 0.2em;
+            background-color: #f1f8ff;
+            color: #277bc0;
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+
+        span[data-inline-mention-target-id] {
+            background-color: #ccf3ff;
+            color: #005cc5;
+        }
+    </style>
+    <title></title>
+</head>
+<body><h1>마크다운 통합 테스트 문서</h1>
+<p>일반, 확장 문법을 정의한 <a href="https://github.github.com/gfm">GitHub Flavored Markdown (GFM) (xmpp 제외)</a>의 규칙과<br />
+    새로 추가된 커스텀 문법인<code>인라인 태그</code>, <code>인라인 멘션</code>을 통합하여 테스트하기 위해 작성되었습니다.</p>
+<p><code>2025.04.23</code> 을 기준으로 작성되었으며 <code>Expected HTML</code>과 생성된 <code>Actual HTML</code>의 <code>body</code> 태그 영역만 비교합니다.<br />
+    시각적으로 <code>Expected HTML</code>을 확인할 수 있도록 임의의 CSS 를 적용하였습니다.</p>
+<hr />
+<h2>1. 제목과 강조의 혼합</h2>
+<h3><strong>강조된 <span class="inline-mention" data-is-linked="true" data-inline-mention-target-id="123">@인라인 멘션</span></strong> 제목과 <em>이탤릭 <span class="inline-tag" data-inline-tag-id="123" data-is-linked="true">#인라인 태그</span></em> 제목</h3>
+<h2>2. 블록 인용 내의 다양한 요소</h2>
+<blockquote>
+    <ul>
+        <li>목록 항목 1 안에 <code>인라인 코드</code></li>
+        <li>목록 항목 2 안에 <span class="inline-mention" data-is-linked="false">@인라인 멘션</span></li>
+    </ul>
+    <pre><code class="language-javascript">function complex() {
+  console.log(&quot;&gt; 이것은 블록 인용 안에 코드입니다.&quot;);
+}
+</code></pre>
+    <blockquote>
+        <p>중첩된 인용 안에 순서 있는 목록:</p>
+        <ol>
+            <li>항목 1</li>
+            <li><del>취소선이 있는</del> 항목 2</li>
+        </ol>
+        <blockquote>
+            <p>중첩된 인용 안에 할일 목록</p>
+            <ul>
+                <li><input type="checkbox" disabled="" data-task-list-item-id="0"> 할일 항목 1</li>
+                <li><input type="checkbox" disabled="" data-task-list-item-id="1"> <del><strong>강조와 취소선이</strong></del> 있는 할일 항목 2</li>
+            </ul>
+        </blockquote>
+    </blockquote>
+    <table>
+        <thead>
+        <tr>
+            <th>헤더</th>
+            <th>헤더</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td><em>중첩된 인용 안에</em></td>
+            <td><code>테이블</code></td>
+        </tr>
+        </tbody>
+    </table>
+</blockquote>
+<h2>3. 테이블 내의 다양한 요소</h2>
+<table>
+    <thead>
+    <tr>
+        <th>항목</th>
+        <th align="left">설명</th>
+        <th align="left">링크/강조/코드</th>
+        <th align="left">할 일</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td><em>강조된</em> 항목</td>
+        <td align="left">&gt; 적용되지 않는 블록 인용</td>
+        <td align="left"><a href="https://complex.com">링크</a>와 <strong>볼드체</strong> <code>코드</code></td>
+        <td align="left">- [ ] 테이블 내에서</td>
+    </tr>
+    <tr>
+        <td><del>취소선 항목</del></td>
+        <td align="left">일반 텍스트</td>
+        <td align="left"><em>이탤릭</em> 및 <code>인라인 코드</code></td>
+        <td align="left">- [x] 적용되지 않는</td>
+    </tr>
+    <tr>
+        <td><span class="inline-mention" data-is-linked="false">@인라인 태그</span></td>
+        <td align="left"></td>
+        <td align="left"><em><strong>볼드/이탤릭</strong></em></td>
+        <td align="left">- [ ] 할일 목록</td>
+    </tr>
+    </tbody>
+</table>
+<h2>4. 목록 내의 테이블과 코드 블록</h2>
+<ul>
+    <li>목록 항목 1:
+        <pre><code class="language-python">def list_code():
+    print(&quot;이 코드는 목록 안에 있습니다.&quot;)
+</code></pre>
+        <table>
+            <thead>
+            <tr>
+                <th>헤더</th>
+                <th>헤더</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td><em>목록에 포함된</em></td>
+                <td><code>테이블</code></td>
+            </tr>
+            </tbody>
+        </table>
+    </li>
+    <li><input type="checkbox" disabled="" data-task-list-item-id="2"> 할 일 목록 항목 1:
+        <ul>
+            <li>
+                <p>할 일 목록 항목 1-1 안에 블록 인용과 할 일 목록:</p>
+                <blockquote>
+                    <ul>
+                        <li><input type="checkbox" disabled="" data-task-list-item-id="3"> 인용 부호 안에 할 일</li>
+                    </ul>
+                    <blockquote>
+                        <p><em>중첩된</em> 인용</p>
+                    </blockquote>
+                </blockquote>
+                <ul>
+                    <li>
+                        <p>할 일 목록 항목 1-1-1 순서 있는 목록과 링크:</p>
+                        <ol>
+                            <li><a href="https://www.google.com/search?q=https://ordered.com">순서 있는 링크</a></li>
+                            <li>강조된 <strong>순서 있는</strong> 항목</li>
+                        </ol>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+</ul>
+</body>
