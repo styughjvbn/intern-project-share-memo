@@ -1,6 +1,5 @@
 package com.intern.memo.adapter.markdown.extend;
 
-import com.intern.office.memo.adapter.markdown.extend.DisallowedRawHTMLExtension;
 import org.commonmark.Extension;
 import org.commonmark.node.Node;
 import org.commonmark.parser.IncludeSourceSpans;

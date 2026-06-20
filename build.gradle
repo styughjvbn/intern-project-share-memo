@@ -1,7 +1,6 @@
 plugins {
     id 'org.springframework.boot' version '2.7.17'
     id 'io.spring.dependency-management' version '1.0.15.RELEASE'
-    id "com.ewerk.gradle.plugins.querydsl" version "1.0.10"
     id 'java'
 }
 
@@ -45,10 +44,14 @@ dependencies {
     // https://mvnrepository.com/artifact/mysql/mysql-connector-java
     implementation "mysql:mysql-connector-java:${mysqlConnector}"
 
+    // QueryDSL
     implementation "com.querydsl:querydsl-jpa:${queryDsl}"
+    annotationProcessor "com.querydsl:querydsl-apt:${queryDsl}:jpa"
+    annotationProcessor "javax.persistence:javax.persistence-api:2.2"
+    annotationProcessor "javax.annotation:javax.annotation-api:1.3.2"
+
     implementation 'org.springframework.boot:spring-boot-starter-security'
     testImplementation 'org.springframework.security:spring-security-test'
-    annotationProcessor "com.querydsl:querydsl-apt:${queryDsl}"
 
     implementation "com.fasterxml.jackson.core:jackson-annotations:${jackson}"
     implementation "com.fasterxml.jackson.core:jackson-databind:${jackson}"
@@ -81,17 +84,7 @@ jar {
     enabled = false
 }
 
-def querydslDir = "$buildDir/generated/querydsl"
-querydsl {
-    jpa = true
-    querydslSourcesDir = querydslDir
-}
-sourceSets {
-    main.java.srcDirs querydslDir
-}
-configurations {
-    querydsl.extendsFrom compileClasspath
-}
-compileQuerydsl {
-    options.annotationProcessorPath = configurations.querydsl
-}
+// QueryDSL Configuration (Modern)
+// QueryDSL will use the standard annotation processor output directory:
+// build/generated/sources/annotationProcessor/java/main
+// This avoids duplication issues where the generated file is treated as a source input.

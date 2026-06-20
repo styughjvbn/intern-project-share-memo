@@ -90,9 +90,9 @@ public class ExtendComplexTest {
                 """;
         String expectedHtml = """
                 <ul>
-                <li><input type="checkbox" disabled data-task-list-item-id="0">
+                <li><input type="checkbox" data-task-list-item-id="0">
                 <del><a href="http://www.example.com">www.example.com</a></del> 할 일</li>
-                <li><input type="checkbox" disabled checked data-task-list-item-id="1">
+                <li><input type="checkbox" checked data-task-list-item-id="1">
                 <del>이메일: <a href="mailto:test@example.com">test@example.com</a></del> 완료</li>
                 </ul>
                 """;
