@@ -3,113 +3,195 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>공유 메모 데모</title>
+    <title>Shared Memo Demo</title>
     <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-<div class="container">
-    <h1>공유 메모 데모 페이지</h1>
-    <div class="auth-section card">
-        <label for="jwt-token">X-Demo-JWT Token:</label>
-        <input type="text" id="jwt-token" placeholder="여기에 JWT 토큰을 입력하세요" style="width: 80%;">
-        <button id="save-jwt-btn">토큰 저장</button>
-        <p><small>이 데모에서는 토큰이 브라우저 localStorage에 저장됩니다.</small></p>
-    </div>
-    <p><strong>API Base URL:</strong> <code>http://localhost:8080</code></p>
-    <p id="current-user"><strong>UserInfo:</strong> </p>
+<div class="app-shell">
+    <header class="app-header">
+        <div class="brand">
+            <div class="brand-mark" aria-hidden="true">M</div>
+            <div>
+                <h1>Shared Memo Demo</h1>
+                <p>Alice가 메모를 생성, 수정, 삭제할 때 Bob과 Charlie 관점이 어떻게 바뀌는지 실시간으로 확인합니다.</p>
+            </div>
+            <span class="env-badge">Live API</span>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-muted" id="resetBtn" type="button">화면 초기화</button>
+            <button class="btn btn-primary" id="refreshBtn" type="button">관점 새로고침</button>
+        </div>
+    </header>
 
-    <div class="grid-container">
-        <section id="memo-creation-area" class="card">
-            <h2>1. 새 메모 작성</h2>
-            <form id="create-memo-form">
-                <div>
-                    <label for="memo-raw-text">내용 (Markdown 형식):</label>
-                    <textarea id="memo-raw-text" rows="8" placeholder="# 제목&#10;- 항목 1&#10;- 항목 2 (완료) [x]&#10;```python&#10;print('hello')&#10;```&#10;@멘션사용자 #태그" required></textarea>
-                </div>
-                <div>
-                    <label for="memo-file-asset">파일 첨부:</label>
-                    <input type="file" id="memo-file-asset">
-                    <button type="button" id="simulate-upload-btn">선택 파일 ID 추가</button>
-                    <p>첨부된 파일 ID: <span id="attached-file-ids-display">없음</span></p>
-                </div>
-                <div>
-                    <label for="memo-share-range">공유 범위:</label>
-                    <select id="memo-share-range">
-                        <option value="PERSONAL" selected>PERSONAL (나만 보기)</option>
-                        <option value="MENTIONED">MENTIONED (언급된 사용자)</option>
-                        <option value="EVERYONE">EVERYONE (모든 사용자)</option>
+    <main class="workspace">
+        <aside class="scenario-sidebar control-panel" aria-label="Alice 작업 콘솔">
+            <div class="section-title">
+                <h2>Alice 작업</h2>
+                <span id="activeMemoBadge">No memo</span>
+            </div>
+
+            <form class="control-form" id="memoForm">
+                <label>
+                    제목
+                    <input id="titleInput" type="text" value="가비아 인턴 주간 회의 메모">
+                </label>
+
+                <label>
+                    공유 범위
+                    <select id="shareRangeSelect">
+                        <option value="MENTIONED" selected>MENTIONED - 멘션 사용자만</option>
+                        <option value="PERSONAL">PERSONAL - Alice만</option>
+                        <option value="EVERYONE">EVERYONE - 모두</option>
                     </select>
-                </div>
-                <div>
-                    <label for="memo-referencing">참조 메모 ID (쉼표로 구분):</label>
-                    <input type="text" id="memo-referencing" placeholder="예: 101,102">
-                </div>
-                <button type="submit">메모 생성</button>
-            </form>
-        </section>
+                </label>
 
-        <section id="tag-list-area" class="card">
-            <h2>2. 태그 목록</h2>
-            <div class="tag-section">
-                <h3>내 퍼스널 태그</h3>
-                <form id="create-personal-tag-form">
-                    <input type="text" id="personal-tag-name" placeholder="새 퍼스널 태그 이름" required>
-                    <button type="submit">태그 추가</button>
-                </form>
-                <ul id="personal-tags-list">
-                </ul>
-            </div>
-            <div class="tag-section">
-                <h3>공유된 태그</h3>
-                <ul id="shared-tags-list">
-                </ul>
-            </div>
-        </section>
+                <fieldset>
+                    <legend>멘션 대상</legend>
+                    <label><input id="mentionBobInput" type="checkbox" checked> Bob</label>
+                    <label><input id="mentionCharlieInput" type="checkbox"> Charlie</label>
+                </fieldset>
 
-        <section id="my-memos-area" class="card full-width" style="display: none;">
-            <h2>2. 내 메모 목록 (내가 생성한 메모)</h2>
-            <div class="filters">
-                <input type="text" id="my-memos-keyword-filter" placeholder="키워드 검색">
-                <select id="my-memos-tag-filter">
-                    <option value="">모든 태그</option>
-                </select>
-                <button id="apply-my-memos-filter">필터 적용</button>
-            </div>
-            <div id="my-memos-list" class="memo-list">
-            </div>
-        </section>
-
-        <section id="accessible-memos-area" class="card full-width">
-            <h2>3. 접근 가능한 메모 목록 (공유된 메모 포함)</h2>
-            <div class="filter-container">
-                <div class="filters">
-                    <div class="filter-row">
-                        <input type="text" id="accessible-memos-keyword-filter" placeholder="키워드 검색">
-                        <select id="accessible-memos-tag-filter">
-                            <option value="">모든 태그</option>
+                <fieldset class="tag-control">
+                    <legend>Alice 태그</legend>
+                    <label class="inline-field">
+                        <span>새 태그</span>
+                        <input id="tagNameInput" type="text" value="backend">
+                    </label>
+                    <div class="button-grid">
+                        <button class="btn btn-outline" id="createTagBtn" type="button">태그 생성</button>
+                        <button class="btn btn-danger" id="deleteTagBtn" type="button" disabled>태그 삭제</button>
+                    </div>
+                    <label class="inline-field">
+                        <span>개인 태그</span>
+                        <select id="aliceTagSelect">
+                            <option value="">태그 없음</option>
                         </select>
+                    </label>
+                    <div class="button-grid">
+                        <button class="btn btn-outline" id="insertTagBtn" type="button" disabled>본문에 삽입</button>
+                        <button class="btn btn-muted" id="removeTagBtn" type="button" disabled>본문에서 제거</button>
                     </div>
-                    <div class="filter-row checkboxes">
-                        <label for="accessible-memos-has-task-list-filter">
-                            <input type="checkbox" id="accessible-memos-has-task-list-filter">할일 목록 유무
-                        </label>
-                        <label for="accessible-memos-is-task-all-completed-filter">
-                            <input type="checkbox" id="accessible-memos-is-task-all-completed-filter">할일 전체 완료 여부
-                        </label>
-                        <label for="accessible-memos-has-code-block-filter">
-                            <input type="checkbox" id="accessible-memos-has-code-block-filter">코드 블럭 유무
-                        </label>
-                        <label for="accessible-memos-has-link-filter">
-                            <input type="checkbox" id="accessible-memos-has-link-filter">링크 유무
-                        </label>
-                    </div>
+                </fieldset>
+
+                <label>
+                    본문 메모
+                    <textarea id="bodyInput" rows="10">이번 주 진행 상황과 다음 주 계획을 공유합니다.
+
+- 프로젝트 A 진행 상황 점검
+- API 설계 리뷰
+- 배포 일정 논의
+
+### TODO
+- [x] API 엔드포인트 정의서 작성
+- [ ] 테스트 케이스 작성
+
+참고 문서: https://www.gabia.com/api-docs</textarea>
+                </label>
+
+                <div class="action-stack">
+                    <button class="btn btn-primary" id="createMemoBtn" type="button">Alice가 메모 생성</button>
+                    <button class="btn btn-outline" id="updateMemoBtn" type="button" disabled>Alice가 메모 수정</button>
+                    <button class="btn btn-danger" id="deleteMemoBtn" type="button" disabled>Alice가 메모 삭제</button>
                 </div>
-                <button id="apply-accessible-memos-filter">필터 적용</button>
+            </form>
+
+            <div class="guide-box">
+                <strong>사용 방식</strong>
+                <p>공유 범위와 멘션 대상을 바꾼 뒤 생성 또는 수정하세요. 각 요청 후 Bob, Charlie 패널이 실제 API 응답 기준으로 갱신됩니다.</p>
             </div>
-            <div id="accessible-memos-list" class="memo-list">
-            </div>
+        </aside>
+
+        <section class="content-area">
+            <section class="summary-panel">
+                <div>
+                    <p class="eyebrow" id="flowText">아직 메모가 생성되지 않았습니다</p>
+                    <h2 id="stateTitle">Alice 작업 대기 중</h2>
+                    <p id="stateDescription">메모를 생성하면 Alice, Bob, Charlie가 같은 memoId를 조회했을 때의 결과가 한 화면에 표시됩니다.</p>
+                </div>
+                <div class="matrix-card">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>사용자</th>
+                            <th>관계</th>
+                            <th>조회</th>
+                            <th>수정</th>
+                            <th>삭제</th>
+                            <th>응답</th>
+                        </tr>
+                        </thead>
+                        <tbody id="permissionRows">
+                        <tr><td>Alice</td><td>작성자</td><td>-</td><td>-</td><td>-</td><td>대기</td></tr>
+                        <tr><td>Bob</td><td>비교 사용자</td><td>-</td><td>-</td><td>-</td><td>대기</td></tr>
+                        <tr><td>Charlie</td><td>비교 사용자</td><td>-</td><td>-</td><td>-</td><td>대기</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="perspective-grid">
+                <article class="user-panel alice-panel">
+                    <div class="panel-heading">
+                        <span class="avatar avatar-a">A</span>
+                        <div>
+                            <h3>Alice</h3>
+                            <p>작성자</p>
+                        </div>
+                        <span class="status-chip" id="aliceStatus">대기</span>
+                    </div>
+                    <div id="aliceView" class="memo-card empty-state">
+                        <h4>메모 없음</h4>
+                        <p>왼쪽에서 Alice가 메모를 생성하세요.</p>
+                    </div>
+                    <div id="aliceTags" class="tag-view"></div>
+                </article>
+
+                <article class="user-panel bob-panel">
+                    <div class="panel-heading">
+                        <span class="avatar avatar-b">B</span>
+                        <div>
+                            <h3>Bob</h3>
+                            <p>공유 대상 여부 확인</p>
+                        </div>
+                        <span class="status-chip" id="bobStatus">대기</span>
+                    </div>
+                    <div id="bobView" class="memo-card empty-state">
+                        <h4>조회 전</h4>
+                        <p>Alice가 메모를 만들면 Bob 권한으로 같은 memoId를 조회합니다.</p>
+                    </div>
+                    <div id="bobTags" class="tag-view"></div>
+                </article>
+
+                <article class="user-panel charlie-panel">
+                    <div class="panel-heading">
+                        <span class="avatar avatar-c">C</span>
+                        <div>
+                            <h3>Charlie</h3>
+                            <p>공유 대상 여부 확인</p>
+                        </div>
+                        <span class="status-chip" id="charlieStatus">대기</span>
+                    </div>
+                    <div id="charlieView" class="memo-card empty-state">
+                        <h4>조회 전</h4>
+                        <p>Alice가 메모를 만들면 Charlie 권한으로 같은 memoId를 조회합니다.</p>
+                    </div>
+                    <div id="charlieTags" class="tag-view"></div>
+                </article>
+            </section>
         </section>
-    </div>
+
+        <aside class="api-log-panel" aria-label="API 활동 로그">
+            <div class="section-title">
+                <h2>API 활동 로그</h2>
+                <span id="logCount">0</span>
+            </div>
+            <div id="apiLogList" class="api-log-list"></div>
+            <div class="api-note">
+                <strong>실시간 비교</strong>
+                <p>Alice의 생성, 수정, 삭제 요청 뒤 같은 메모를 세 사용자 토큰으로 다시 조회합니다.</p>
+            </div>
+        </aside>
+    </main>
 </div>
 
 <script src="./js/script.js"></script>

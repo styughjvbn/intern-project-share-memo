@@ -463,7 +463,24 @@ public class MemoServiceIntegrationTest {
     }
 
     @Test
-    @DisplayName("deleteReaction: 메모 반응 삭제 성공")
+    @DisplayName("addReaction: duplicate reaction add is idempotent")
+    void addReaction_duplicate_isIdempotent() {
+        MemoDetail memoDetail = memoService.createMemo(user1, "duplicate reaction memo", Collections.emptyList(), ShareRangeType.PERSONAL, Collections.emptyList());
+        Long memoId = memoDetail.id();
+        String emoji = "thumbs-up";
+        entityManager.flush();
+        entityManager.clear();
+
+        memoService.addReaction(user1, memoId, emoji);
+        memoService.addReaction(user1, memoId, emoji);
+        entityManager.flush();
+        entityManager.clear();
+
+        assertEquals(1, reactionJpaRepository.countByMemoIdAndUserNoAndEmoji(memoId, user1.userNo(), emoji));
+    }
+
+    @Test
+    @DisplayName("deleteReaction: memo reaction delete success")
     void deleteReaction_success() {
         MemoDetail memoDetail = memoService.createMemo(user1, "반응 삭제될 메모", Collections.emptyList(), ShareRangeType.PERSONAL, Collections.emptyList());
         Long memoId = memoDetail.id();

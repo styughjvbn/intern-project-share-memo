@@ -16,4 +16,6 @@ public interface ReactionJpaRepository extends JpaRepository<ReactionEntity, Lon
 
     //For test
     boolean existsByMemoIdAndUserNoAndEmoji(Long memoId, Long aLong, String emoji);
+
+    long countByMemoIdAndUserNoAndEmoji(Long memoId, Long userNo, String emoji);
 }

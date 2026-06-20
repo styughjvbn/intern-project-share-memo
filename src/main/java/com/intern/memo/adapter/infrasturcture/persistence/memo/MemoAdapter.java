@@ -9,6 +9,7 @@ import com.intern.memo.domain.memo.MarkdownFeatures;
 import com.intern.memo.domain.memo.Memo;
 import com.intern.memo.domain.memo.Reaction;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -67,7 +68,19 @@ public class MemoAdapter implements MemoPort {
 
     @Override
     public void saveReaction(Reaction reaction) {
-        reactionJpaRepository.save(ReactionEntity.from(reaction));
+        if (reactionJpaRepository.existsByMemoIdAndUserNoAndEmoji(
+                reaction.getMemoId(),
+                reaction.getUserNo(),
+                reaction.getEmoji()
+        )) {
+            return;
+        }
+
+        try {
+            reactionJpaRepository.save(ReactionEntity.from(reaction));
+        } catch (DataIntegrityViolationException ignored) {
+            // Concurrent duplicate add requests are idempotent at the API boundary.
+        }
     }
 
     @Override

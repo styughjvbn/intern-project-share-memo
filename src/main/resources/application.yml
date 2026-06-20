@@ -4,3 +4,10 @@ spring:
     
   jackson:
     property-naming-strategy: SNAKE_CASE
+
+server:
+  error:
+    include-stacktrace: never
+    include-exception: false
+    include-message: never
+    include-binding-errors: never
